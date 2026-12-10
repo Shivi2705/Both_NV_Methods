@@ -1,0 +1,22 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Next.js
+node_modules/
+.next/
+out/
+
+# Environment variables
+.env
+.env.local
+.env.*
+
+# Generated backend files
+backend/output/
+backend/experiments/results/
+
+# Logs
+*.log
