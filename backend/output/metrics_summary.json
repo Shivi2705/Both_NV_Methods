@@ -1,0 +1,92 @@
+{
+  "ekf": {
+    "file": "ekf_results_1792305021046.npz",
+    "rmse_position_m": 17.71513404657705,
+    "max_position_error_m": 67.38999651444387,
+    "rmse_heading_deg": 1.4176020423231905,
+    "convergence_time_s": 90.0,
+    "mean_NIS": 0.6252649990443464,
+    "theoretical_chi2_mean": 1.0,
+    "std_NIS": 0.49806510186756997,
+    "backend_version": 6,
+    "request": {
+      "axis_count": 4,
+      "subset_axes": null,
+      "use_correlation_init": true,
+      "process_noise_scale": 1.0,
+      "measurement_noise_scale": 1.0,
+      "n_steps": null,
+      "use_real_data": true,
+      "seed": null,
+      "method": "m1",
+      "estimate_sensor_offset": false
+    },
+    "created": "2026-10-18 12:00:21"
+  },
+  "particle_filter": {
+    "file": "pf_results_1792305166336.npz",
+    "rmse_position_m": 434.8571195972095,
+    "max_position_error_m": 1098.8895543447186,
+    "rmse_heading_deg": 1.9802025319656158,
+    "convergence_time_s": 90.0,
+    "mean_Neff": 530.5122751530503,
+    "min_Neff": 2.546104247696498,
+    "std_Neff": 236.84761673687566,
+    "resampling_rate": 0.4626492640933074,
+    "backend_version": 6,
+    "request": {
+      "axis_count": 4,
+      "subset_axes": null,
+      "n_particles": 1000,
+      "use_correlation_init": true,
+      "resample_threshold": null,
+      "process_noise_scale": 1.0,
+      "measurement_noise_scale": 1.0,
+      "n_steps": null,
+      "use_real_data": true,
+      "seed": null,
+      "pf_seed": 7,
+      "method": "m2",
+      "estimate_sensor_offset": false
+    },
+    "created": "2026-10-18 12:02:46"
+  },
+  "expected_ranges": {
+    "ekf": {
+      "rmse_position_m": [
+        10,
+        80
+      ],
+      "max_position_error_m": [
+        30,
+        250
+      ],
+      "rmse_heading_deg": [
+        1,
+        8
+      ],
+      "convergence_time_s": [
+        30,
+        300
+      ]
+    },
+    "particle_filter": {
+      "rmse_position_m": [
+        5,
+        50
+      ],
+      "max_position_error_m": [
+        20,
+        150
+      ],
+      "rmse_heading_deg": [
+        1,
+        8
+      ],
+      "convergence_time_s": [
+        30,
+        300
+      ]
+    }
+  }
+}

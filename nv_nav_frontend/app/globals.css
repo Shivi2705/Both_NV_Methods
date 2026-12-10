@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 25% 98%;
+    --foreground: 224 30% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 30% 12%;
+    --primary: 243 75% 59%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 189 85% 43%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 220 20% 94%;
+    --muted-foreground: 220 10% 45%;
+    --accent: 189 94% 95%;
+    --accent-foreground: 224 30% 12%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 20% 88%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 228 45% 6%;
+    --foreground: 210 30% 96%;
+    --card: 228 38% 10%;
+    --card-foreground: 220 20% 96%;
+    --primary: 226 100% 72%;
+    --primary-foreground: 228 45% 6%;
+    --secondary: 187 72% 64%;
+    --secondary-foreground: 224 32% 8%;
+    --muted: 224 20% 16%;
+    --muted-foreground: 220 12% 65%;
+    --accent: 224 24% 18%;
+    --accent-foreground: 220 20% 96%;
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 224 18% 20%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  h1 {
+    letter-spacing: -0.025em;
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--secondary));
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-card/60 backdrop-blur-md border border-border/60;
+  }
+  .glass-strong {
+    @apply bg-card/90 backdrop-blur-xl border border-border/70;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+  }
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius);
+}
+
+/* ---------- Magnetic-map background (components/shared/FieldBackground) --- */
+.field-bg {
+  background: hsl(var(--background));
+}
+.field-bg__glow {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(40% 35% at 85% 8%, rgba(94, 214, 230, 0.16), transparent 70%),
+    radial-gradient(38% 34% at 6% 96%, rgba(255, 92, 128, 0.16), transparent 70%),
+    radial-gradient(30% 30% at 50% 55%, rgba(110, 139, 255, 0.07), transparent 70%);
+}
+:root:not(.dark) .field-bg__glow {
+  opacity: 0.55;
+}
+.field-bg__contours {
+  position: absolute;
+  inset: 0;
+  animation: field-drift 90s ease-in-out infinite alternate;
+  transform-origin: 60% 40%;
+}
+/* one slow survey pass across the map */
+.field-bg__sweep {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  width: 28vw;
+  left: -30vw;
+  background: linear-gradient(90deg, transparent, rgba(94, 214, 230, 0.07) 45%,
+      rgba(94, 214, 230, 0.12) 50%, rgba(94, 214, 230, 0.07) 55%, transparent);
+  transform: skewX(-12deg);
+  animation: field-sweep 18s linear infinite;
+  mix-blend-mode: screen;
+}
+:root:not(.dark) .field-bg__sweep {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+.field-bg__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 55% 45%, transparent 55%, hsl(var(--background) / 0.85));
+}
+@keyframes field-drift {
+  from { transform: scale(1.02) translate3d(0, 0, 0); }
+  to { transform: scale(1.09) translate3d(-1.5%, 1%, 0); }
+}
+@keyframes field-sweep {
+  from { left: -30vw; }
+  to { left: 110vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .field-bg__contours, .field-bg__sweep { animation: none; }
+  .field-bg__sweep { display: none; }
+}

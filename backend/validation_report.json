@@ -1,0 +1,138 @@
+{
+  "dataset_row_count": 36001,
+  "dataset_t_range_s": [
+    0.0,
+    3600.0
+  ],
+  "dataset_dt_s": 0.1,
+  "map_bounds_m": [
+    0.0,
+    2000.0,
+    0.0,
+    2000.0
+  ],
+  "trajectory_bounds_x_m": [
+    500.0,
+    1500.0
+  ],
+  "trajectory_bounds_y_m": [
+    500.0,
+    1500.0
+  ],
+  "velocity_range_mps": [
+    2.0529170739682094e-15,
+    8.545157189824597
+  ],
+  "Bz_true_range_nT": [
+    44164.31671120897,
+    49988.168196528335
+  ],
+  "validation_subwindow_steps_for_odmr_tests": 1200,
+  "test1_perfect": {
+    "ekf": {
+      "position_rmse_m": 0.1694756090963369,
+      "max_position_error_m": 1.0727885934931882,
+      "final_position_error_m": 0.01467950636966162,
+      "heading_rmse_deg": 0.8657486691815062,
+      "convergence_time_s": 0.0,
+      "runtime_ms_per_step": 0.21301243411895648
+    },
+    "pf": {
+      "position_rmse_m": 26.617525471126587,
+      "max_position_error_m": 46.075224684857,
+      "final_position_error_m": 46.075224684857,
+      "heading_rmse_deg": 1.232585859973319,
+      "convergence_time_s": null,
+      "runtime_ms_per_step": 0.27280913297045456,
+      "mean_neff": 400.858400979642,
+      "n_outside_map_total": 0
+    }
+  },
+  "test2_imu_noise": {
+    "ekf": {
+      "position_rmse_m": 10807.575517076222,
+      "max_position_error_m": 15957.871381666917,
+      "final_position_error_m": 10933.148919303861,
+      "heading_rmse_deg": 94.43992968506454,
+      "convergence_time_s": null,
+      "runtime_ms_per_step": 0.21125200023181187
+    },
+    "pf": {
+      "position_rmse_m": 50430.99868555009,
+      "max_position_error_m": 113667.57641251497,
+      "final_position_error_m": 113667.57641251497,
+      "heading_rmse_deg": 94.73870433899779,
+      "convergence_time_s": null,
+      "runtime_ms_per_step": 0.20532015843416718,
+      "mean_neff": 491.6372358762594,
+      "n_outside_map_total": 16228156
+    }
+  },
+  "test3_odmr_noise": {
+    "ekf": {
+      "position_rmse_m": 248.95612801844837,
+      "max_position_error_m": 515.1855535411233,
+      "final_position_error_m": 511.70358725935665,
+      "heading_rmse_deg": 3.0065420989496934,
+      "convergence_time_s": null,
+      "runtime_ms_per_step": 0.22346178690592447
+    },
+    "pf": {
+      "position_rmse_m": 149.95000295783996,
+      "max_position_error_m": 293.4123828500381,
+      "final_position_error_m": 293.4123828500381,
+      "heading_rmse_deg": 2.3583880505378363,
+      "convergence_time_s": null,
+      "runtime_ms_per_step": 0.2952486276626587,
+      "mean_neff": 413.8450556130235,
+      "n_outside_map_total": 0
+    },
+    "scalar_projection_rmse_nT": 1597.306071726917,
+    "vector_field_rmse_nT": 3373.7072438333253
+  },
+  "test4_map_error": {
+    "ekf": {
+      "position_rmse_m": 231.267727164153,
+      "max_position_error_m": 475.18501809397657,
+      "final_position_error_m": 473.75353912175285,
+      "heading_rmse_deg": 3.0065420989496934,
+      "convergence_time_s": null,
+      "runtime_ms_per_step": 0.21152496337890625
+    },
+    "pf": {
+      "position_rmse_m": 143.6343770234959,
+      "max_position_error_m": 284.60586882222145,
+      "final_position_error_m": 284.6058688222215,
+      "heading_rmse_deg": 3.159660742007174,
+      "convergence_time_s": null,
+      "runtime_ms_per_step": 0.2784109115600586,
+      "mean_neff": 405.4554641825615,
+      "n_outside_map_total": 0
+    },
+    "scalar_projection_rmse_nT": 1597.306071726917,
+    "vector_field_rmse_nT": 3373.7072438333253
+  },
+  "test5_random_init": {
+    "ekf": {
+      "position_rmse_m": 479.9534472642544,
+      "max_position_error_m": 790.9673624520183,
+      "final_position_error_m": 790.9673624520183,
+      "heading_rmse_deg": 11.732685185609046,
+      "convergence_time_s": null,
+      "runtime_ms_per_step": 0.20392080148061117
+    },
+    "pf": {
+      "position_rmse_m": 794.339782472487,
+      "max_position_error_m": 1207.0445736276467,
+      "final_position_error_m": 1071.7523058946338,
+      "heading_rmse_deg": 8.180532797994168,
+      "convergence_time_s": null,
+      "runtime_ms_per_step": 0.3078283866246541,
+      "mean_neff": 392.82261910182154,
+      "n_outside_map_total": 228
+    },
+    "scalar_projection_rmse_nT": 1597.306071726917,
+    "vector_field_rmse_nT": 3373.7072438333253,
+    "initial_offset_m": 143.81916763246733
+  }
+}

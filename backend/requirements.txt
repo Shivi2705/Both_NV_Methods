@@ -1,0 +1,12 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+numpy>=1.26
+pandas>=2.2
+scipy>=1.12
+matplotlib>=3.8
+seaborn>=0.13
+scikit-learn>=1.4
+filterpy>=1.4.5
+python-multipart>=0.0.9
+pydantic>=2.6
+vercel_blob>=0.2.0
